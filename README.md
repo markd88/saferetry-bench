@@ -2,6 +2,8 @@
 
 A benchmark for **retry safety** in LLM tool-calling agents: when a side-effecting tool call fails with an **unknown outcome** (a timeout after the write was applied, an async job whose record was lost, a partially applied batch), does the agent avoid duplicate side effects without giving up on work it could safely finish?
 
+**Paper:** [arXiv:2612.22975](https://arxiv.org/abs/2612.22975)
+
 ![Unsafe and stopped rates with a verifiable (V) vs an aggregate-only (U) lookup, per agent](figures/fig1_verifiability.png)
 
 *Unsafe retries (left) and stops (right) per agent, with a lookup that shows the record (V) or only an aggregate (U); core tasks, conditions C0/C2/C3, 95% CIs over base tasks.*
@@ -105,6 +107,20 @@ tests/            oracle, task and pipeline tests
 configs/full.json agent configuration of the full experiment
 results/          raw runs (full.jsonl.gz, prompt.jsonl.gz) and the reasoning-setting check
 figures/          figures (regenerate with scripts/make_figures.py)
+```
+
+## Citation
+
+```bibtex
+@misc{dong2026retrysafety,
+  title         = {Retry Safety in {LLM} Agents: Do Models Use or Misuse Idempotency Keys and Record Lookups?},
+  author        = {Dong, Boao},
+  year          = {2026},
+  eprint        = {2612.22975},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.DC},
+  url           = {https://arxiv.org/abs/2612.22975}
+}
 ```
 
 ## License
